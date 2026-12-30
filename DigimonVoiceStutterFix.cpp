@@ -6,7 +6,7 @@
  *
  *  It hooks SwapBuffers, to identify the render thread and Sleep.
  *
- *  When Sleep is called from the render thread at a configured call site, and the requested duration is 10-50ms, the
+ *  When Sleep is called from the render thread at a configured call site, and the requested duration is 1-50ms, the
  *  duration is shortened to 0. All other calls pass through unchanged.
  */
 
