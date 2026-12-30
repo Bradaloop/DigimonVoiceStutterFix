@@ -1,9 +1,13 @@
-# DigimonVoiceStutterFix
-A DSCSModLoader plugin that targets stutters associated with voiced dialogue in Digimon Story Cyber Sleuth: Complete Edition on PC.
+# Digimon Voice Stutter Fix
+Ever noticed stuttering when advancing dialogue in the PC version of **Digimon Story Cyber Sleuth: Complete Edition**?
 
-Works by shortening render-thread `Sleep` calls of 1-50 ms made from configured call sites to 0 ms. All other calls pass through unchanged.
+[These](https://steamcommunity.com/app/1042550/discussions/0/3193615072211340645/?l=latam) [people](https://www.reddit.com/r/CyberSleuth/comments/189injy/stutter_when_audio_plays/) [have](https://www.resetera.com/threads/digimon-story-cyber-sleuth-technical-woes-on-pc-i-cannot-get-this-game-to-play-nice.671752/), and so have I.
 
-Tested with Steam build 23932740 (English). Other builds may need different `Sites` offsets.
+This is a DSCSModLoader plugin that addresses this. It's primarily aimed at stuttering during voiced dialogue, but may also reduce some other instances.
+
+The plugin works by shortening certain render-thread Sleep calls (1–50 ms) from configured call sites to 0 ms.
+
+Tested with Steam build **23932740 (English)**. Other game builds may require different call-site offsets.
 
 # Installation
 Install [DSCSModLoader](https://github.com/SydMontague/DSCSModLoader), following [its installation instructions](https://github.com/SydMontague/DSCSModLoader#installation).
