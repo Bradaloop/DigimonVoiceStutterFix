@@ -5,7 +5,7 @@ Ever noticed stuttering when advancing dialogue in the PC version of **Digimon S
 
 This is a DSCSModLoader plugin that addresses this. It's primarily aimed at stuttering during voiced dialogue, but may also reduce some other instances.
 
-The plugin works by shortening certain render-thread Sleep calls (1–50 ms) from configured call sites to 0 ms.
+The plugin works by shortening certain render-thread Sleep calls (1–50 ms) from configured call sites to 0 ms, reducing short waits that can stack up during voiced dialogue.
 
 Tested with Steam build **23932740 (English)**. Other game builds may require different call-site offsets.
 
