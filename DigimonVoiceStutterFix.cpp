@@ -1,13 +1,13 @@
-/*
- *  DigimonVoiceStutterFix
- *
- *  A DSCSModLoader plugin that reduces render-thread waits linked to stutters during voiced dialogue in Digimon Story
- *  Cyber Sleuth: Complete Edition (PC).
- *
- *  It hooks SwapBuffers, to identify the render thread and Sleep.
- *
- *  When Sleep is called from the render thread at a configured call site, and the requested duration is 1-50ms, the
- *  duration is shortened to 0. All other calls pass through unchanged.
+/**
+ * DigimonVoiceStutterFix.cpp
+ * 
+ * A DSCSModLoader plugin that reduces requested Sleep durations on the render thread to reduce stutters that occur
+ * at the start of voice lines in Digimon Story Cyber Sleuth: Complete Edition (PC).
+ * 
+ * The plugin hooks SwapBuffers to identify the render thread, and Sleep to shorten the duration of calls from known
+ * call sites.
+ * 
+ * Sleeps from other threads or unknown call sites are passed through unchanged.
  */
 
 #define WIN32_LEAN_AND_MEAN
@@ -33,11 +33,14 @@ constexpr int MAX_ACTIVE_SLEEP_SITES = 16;
 // Offsets identified as contributing to stutters in testing.
 constexpr uintptr_t DEFAULT_SLEEP_SITE_RETURN_OFFSETS[] = {0x40678, 0x408DC, 0x80495};
 
-// Requests in this range are shortened to REPLACEMENT_SLEEP_MS.
+// Requests in this range at the configured sites are shortened to REPLACEMENT_SLEEP_MS.
 constexpr DWORD MIN_REQUESTED_SLEEP_MS = 1;
-constexpr DWORD MAX_REQUESTED_SLEEP_MS = 50;
+constexpr DWORD MAX_REQUESTED_SLEEP_MS = 50; // Somewhat arbitrary max
+
+// At ~40 FPS and below, replacing these Sleeps with 1ms lets the game absorb the wait without exceeding its frame
+// budget, but 0ms is needed at higher framerates - Sleeps are spammed to the point that the 1ms waits accumulate.
 constexpr DWORD REPLACEMENT_SLEEP_MS = 0;
-static_assert(REPLACEMENT_SLEEP_MS < MIN_REQUESTED_SLEEP_MS, "Shortening must never lengthen a sleep");
+static_assert(REPLACEMENT_SLEEP_MS <= MIN_REQUESTED_SLEEP_MS, "Shortening must never lengthen a sleep");
 
 uintptr_t g_sleepSiteReturnAddresses[MAX_ACTIVE_SLEEP_SITES];
 int g_activeSleepSiteCount = 0;
